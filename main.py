@@ -26,6 +26,9 @@ def main():
     # and the brief asks for exactly one sentence.
     assert 1 <= len(ENTRY) <= 180, len(ENTRY)
     assert ENTRY.strip() and ENTRY.count(".") == 1 and ENTRY.endswith(".")
+    # The single upgrade must stay named, so an accidental edit that
+    # drops it fails here before anything is written.
+    assert "chili crisp" in ENTRY
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
